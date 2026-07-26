@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GentX Store</title>
+</head>
+<body>
+    <section>
+        <!--        start slider here-->
+        <div id="carouselExample" class="carousel slide">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/ecom1.png" class="d-block w-100" alt="..."
+                    height="350px">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/img5.jpg" class="d-block w-100" alt="..."
+                         height="350px">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/img4.jpg" class="d-block w-100" alt="..."
+                         height="350px">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+<!--        end slider-->
+        
+<!--        start category module-->
+        <div class="container">
+            <div class="row">
+            <p class="text-center fs-4 fw-bold">C A T E G O R I E S</p>
+                <div class="col-md-2" th:each="c:${category}">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img th:src="@{'img/category_img/'+${c.imageName}}" width="65%" height="100px"><br>
+                            <a th:href="@{'/products?category='+${c.name}}" class="text-decoration-none"> [[${c.name}]]</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="col-md-2">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img src="img/category_img/pant.png" width="65%" height="100px">
+                            <p>Pant's</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img src="img/category_img/tshirt.jpg" width="65%" height="100px">
+                            <p>T-shirt's</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img src="img/category_img/hoodie.jpg" width="65%" height="100px">
+                            <p>Hoodie's</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img src="img/category_img/jacket.jpeg" width="65%" height="100px">
+                            <p>Jacket's</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img src="img/category_img/glasses.png" width="65%" height="100px">
+                            <p>Glasses</p>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <!--end category module-->
+
+        <!--        start latest product module-->
+        <div class="container-fluid bg-lite p-3">
+            <div class="row">
+                <p class="text-center fs-4 fw-bold">L A T E S T  P R O D U C T S</p>
+
+                <div class="col-md-3" th:each="p:${products}">
+                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img alt="" th:src="@{'img/product_img/'+${p.image}}" class="" width="65%" height="100px"><br>
+                            <p class="text-center"><a th:href="@{'/product/'+${p.id}}" class="text-decoration-none"> [[${p.title}]]</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="col-md-3">
+                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img alt="" src="img/product_img/glasses.png" class="" width="65%" height="100px">
+                            <p class="text-center">glasses</p>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="col-md-3">
+                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img alt="" src="img/product_img/glasses.png" class="" width="65%" height="100px">
+                            <p class="text-center">glasses</p>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="col-md-3">
+                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img alt="" src="img/product_img/glasses.png" class="" width="65%" height="100px">
+                            <p class="text-center">glasses</p>
+                        </div>
+                    </div>
+                </div> -->
+
+
+            </div>
+        </div>
+
+
+        <!--        end latest product module-->
+    </section>
+</body>
+</html>

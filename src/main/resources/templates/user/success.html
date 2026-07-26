@@ -1,0 +1,243 @@
+<!-- 
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Success</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      font-family: 'Arial', sans-serif;
+    }
+    .success-container {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-primary {
+      transition: transform 0.2s ease-in-out;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+    .success-card {
+      margin-top: 5rem;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .success-card p {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .table td {
+      font-size: 1.1rem;
+    }
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 1.5rem;
+      }
+      .btn-success {
+        font-size: 1.1rem;
+        padding: 12px;
+      }
+      .success-card {
+        padding: 15px;
+      }
+      .table td {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <div class="container mt-5 p-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12 success-card">
+          <div class="text-center">
+            <i class="bi bi-check-circle-fill fa-3x text-success"></i>
+
+            <h2 class="text-success">
+              <i class="bi bi-check-circle-fill mt-5"></i> Order Placed Successfully!
+            </h2>
+            <p>Your order has been successfully placed. Thank you for shopping with us!</p>
+            <p><strong>Order Summary:</strong></p>
+            <table class="table table-borderless">
+              <tbody>
+                <tr>
+                  <td>Total Price</td>
+                  <td>:</td>
+                  <td>&#8377; [[${orderPrice}]]</td>
+                </tr>
+                <tr>
+                  <td>Delivery Fees</td>
+                  <td>:</td>
+                  <td>&#8377; 300</td>
+                </tr>
+                <tr>
+                  <td>Tax</td>
+                  <td>:</td>
+                  <td>&#8377; 100</td>
+                </tr>
+                <tr class="fw-bold">
+                  <td>Total Amount</td>
+                  <td>:</td>
+                  <td>&#8377; [[${totalOrderPrice}]]</td>
+                </tr>
+              </tbody>
+            </table>
+            <button class="btn btn-success col-12" onclick="window.location.href='/'">Go to Home</button>
+            <a href="/order" class="btn btn-primary">Your Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $(document).ready(function() {
+      gsap.from(".success-card", { duration: 1.5, opacity: 0, y: -50, ease: "bounce.out" });
+    });
+  </script>
+</body>
+</html>  -->
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Success</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      font-family: 'Arial', sans-serif;
+    }
+    .success-container {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-primary, .btn-success {
+      transition: transform 0.2s ease-in-out;
+    }
+    .btn-primary:hover, .btn-success:hover {
+      transform: scale(1.05);
+    }
+    .success-card {
+      margin-top: 5rem;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .success-card p {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .table td {
+      font-size: 1.1rem;
+    }
+    .btn-container {
+      display: flex;
+      gap: 10px; /* Adds space between buttons */
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 1.5rem;
+      }
+      .btn-success {
+        font-size: 1.1rem;
+        padding: 12px;
+      }
+      .success-card {
+        padding: 15px;
+      }
+      .table td {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <div class="container mt-5 p-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-12 success-card">
+          <div class="text-center">
+            <i class="fa-solid fa-circle-check fa-3x text-success"></i>
+
+            <h2 class="text-success mt-3">
+              Order Placed Successfully!
+            </h2>
+            <p>Your order has been successfully placed. Thank you for shopping with us!</p>
+            <p><strong>Order Summary:</strong></p>
+            <table class="table table-borderless">
+              <tbody>
+                <tr>
+                  <td>Total Price</td>
+                  <td>:</td>
+                  <td>&#8377; [[${orderPrice}]]</td>
+                </tr>
+                <tr>
+                  <td>Delivery Fees</td>
+                  <td>:</td>
+                  <td>&#8377; 300</td>
+                </tr>
+                <tr>
+                  <td>Tax</td>
+                  <td>:</td>
+                  <td>&#8377; 100</td>
+                </tr>
+                <tr class="fw-bold">
+                  <td>Total Amount</td>
+                  <td>:</td>
+                  <td>&#8377; [[${totalOrderPrice}]]</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Button Container with Flex -->
+            <div class="btn-container">
+              <button class="btn btn-success" onclick="window.location.href='/'">Go to Home</button>
+              <a href="/user/user-orders" class="btn btn-primary">Your Order</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    $(document).ready(function() {
+      gsap.from(".success-card", { duration: 1.5, opacity: 0, y: -50, ease: "bounce.out" });
+    });
+  </script>
+</body>
+</html>
